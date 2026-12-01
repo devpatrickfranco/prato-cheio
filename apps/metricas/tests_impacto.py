@@ -111,9 +111,10 @@ class PainelRealTests(TestCase):
         self.assertEqual(resposta.context['metricas'][1]['valor'], '1,50')
 
     def test_tendencia_compara_com_o_mes_anterior(self):
-        agora = timezone.now()
+        agora = timezone.localtime()
+        mes_passado = agora.replace(day=1) - timedelta(days=1)  # último dia do mês anterior
         self._retirar('Atual', self.consumidor, agora)
-        self._retirar('Anterior', self.consumidor, agora - timedelta(days=35))
+        self._retirar('Anterior', self.consumidor, mes_passado)
 
         resposta = self._painel(self.doador, 'doador')
 
